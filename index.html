@@ -2,14 +2,26 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cosimo De Pasquale · Data Engineer</title>
 <meta name="description" content="Cosimo De Pasquale, Data Engineer. Flussi ETL, data warehouse, PL/SQL su Oracle. Progetti e contatti.">
+<link rel="canonical" href="https://cosimode.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cosimode.github.io/">
+<meta property="og:title" content="Cosimo De Pasquale · Data Engineer">
+<meta property="og:description" content="Flussi ETL, data warehouse, PL/SQL su Oracle. Progetti e contatti.">
+<meta property="og:image" content="https://cosimode.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1b19'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%233d63ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#e8e5de;--paper2:#dedad1;--ink:#1b1b19;--muted:#6b685f;--line:rgba(27,27,25,.14);--accent:#3d63ff;--disp:'Anton',Impact,'Arial Narrow',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--pad:max(5vw,18px)}
+:root{--paper:#e8e5de;--paper2:#dedad1;--ink:#1b1b19;--muted:#625f57;--line:rgba(27,27,25,.14);--accent:#3d63ff;--disp:'Anton',Impact,'Arial Narrow',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--pad:max(5vw,18px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -20,16 +32,16 @@ img{display:block;max-width:100%}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:99px;border:1.5px solid var(--ink);text-decoration:none;font-weight:500;transition:background .2s,color .2s,border-color .2s}
 .btn.fill{background:var(--ink);color:var(--paper)}
 .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 
 /* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--pad);background:rgba(232,229,222,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
 .nav.sc{border-color:var(--line)}
 .nav nav{display:flex;gap:24px}
 .nav a{text-decoration:none}.nav nav a:hover{color:var(--accent)}
-@media(max-width:640px){.nav nav a:not(:last-child){display:none}}
+@media(max-width:640px){.nav nav a:not(:last-child){display:none}.nav nav a{padding:12px 6px;margin:-12px -6px}}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:110px var(--pad) 34px;overflow:hidden}
@@ -77,7 +89,7 @@ img{display:block;max-width:100%}
 .proj:last-child{border-bottom:0}
 .txt{align-self:start;position:sticky;top:96px}
 .kind{display:flex;gap:12px;color:var(--muted);margin-bottom:14px}
-.kind b{color:var(--accent);font-weight:500}
+.kind b{color:#2f54f0;font-weight:500}
 .proj h3{margin:0 0 18px;font:400 clamp(40px,5vw,74px)/.92 var(--disp);text-transform:uppercase}
 .lead{margin:0 0 22px;font-size:18px;line-height:1.55}
 .did{margin:0 0 22px;padding:0;list-style:none;border-top:1px solid var(--line)}
@@ -96,6 +108,8 @@ img{display:block;max-width:100%}
 .phone img{border-radius:20px;aspect-ratio:390/844;object-fit:cover;object-position:top}
 .cap{margin:14px 0 0;color:var(--muted)}
 .has-phone .cap{margin-top:clamp(40px,7%,70px);max-width:70%}
+.media{align-self:start}
+@media(max-width:900px){.phone{display:none}.has-phone .cap{margin-top:14px;max-width:none}}
 
 /* thesis */
 .chart{padding:22px;border-radius:12px;background:#fff;box-shadow:0 40px 80px -36px rgba(20,20,18,.45),0 0 0 1px rgba(27,27,25,.1)}
@@ -116,13 +130,14 @@ img{display:block;max-width:100%}
 .chat{padding:clamp(20px,4vw,44px);border-radius:12px;background:#d9d4c7;background-image:radial-gradient(rgba(27,27,25,.06) 1px,transparent 1px);background-size:14px 14px;box-shadow:0 40px 80px -36px rgba(20,20,18,.45)}
 .msg{max-width:420px;padding:14px 16px 10px;border-radius:14px 14px 14px 4px;background:#fff;font-size:14.5px;line-height:1.5;box-shadow:0 1px 1px rgba(0,0,0,.08)}
 .msg .who{font-weight:600;color:var(--accent);margin-bottom:6px}
-.msg h5{margin:12px 0 4px;font:600 12px/1.4 Inter,sans-serif;letter-spacing:.06em}
+.msg .h{margin:12px 0 4px;font:600 12px/1.4 Inter,sans-serif;letter-spacing:.06em}
 .msg p{margin:0 0 3px}
 .msg u{color:var(--accent);text-decoration:none}
-.msg .tm{margin-top:6px;text-align:right;color:#9a968c;font-size:11px}
+.msg .tm{margin-top:6px;text-align:right;color:var(--muted);font-size:11px}
 .flowline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:20px;flex-wrap:wrap}
 .flowline span{padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.6);font:500 12px var(--mono)}
 .flowline i{flex:1;min-width:16px;height:1.5px;background:var(--ink);opacity:.35}
+@media(max-width:640px){.flowline{flex-direction:column;align-items:flex-start;gap:4px}.flowline i{flex:0 0 12px;width:1.5px;min-width:0;margin-left:22px}}
 
 /* contacts */
 .contact{padding-top:clamp(80px,12vw,170px);padding-bottom:40px}
@@ -147,7 +162,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin
     <svg class="flow" viewBox="0 0 160 20" aria-hidden="true"><circle class="dot" cx="5" cy="10" r="4"/><circle class="dot" cx="5" cy="10" r="4"/><circle class="dot" cx="5" cy="10" r="4"/></svg>
   </p>
   <div class="hfoot">
-    <p class="intro">Progetto e mantengo flussi ETL che portano i dati dai sistemi di origine al data warehouse: modello le tabelle, sviluppo i mapping in Informatica PowerCenter e le procedure PL/SQL su Oracle, li testo e li porto in produzione. Mi sono laureato in Ingegneria Informatica e dell'Automazione al Politecnico di Bari nel 2026, con una tesi sulla manutenzione predittiva: un modello di deep learning che stima la vita residua dei motori aeronautici.</p>
+    <p class="intro">Da settembre 2026 costruisco e mantengo flussi ETL che portano i dati dai sistemi di origine al data warehouse: modello le tabelle, sviluppo i mapping in Informatica PowerCenter e le procedure PL/SQL su Oracle, li testo e li porto in produzione. Mi sono laureato in Ingegneria Informatica e dell'Automazione al Politecnico di Bari nel 2026, con una tesi sulla manutenzione predittiva: un modello di deep learning che stima la vita residua dei motori aeronautici.</p>
     <div class="cta"><a class="btn fill" href="#progetti">Progetti ↓</a><a class="btn" href="doc/CV_DePasquale_ITA.pdf">CV italiano</a><a class="btn" href="doc/CV_DePasquale_ENG.pdf">CV English</a></div>
   </div>
 </section>
@@ -170,7 +185,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin
       <ul class="did">
         <li>Pipeline completa in MATLAB, dalla pulizia dei dati alla valutazione</li>
         <li>226 variabili derivate da finestre mobili sui segnali e da relazioni fisiche tra i sensori</li>
-        <li>Confronto tra Random Forest, rete MLP e rete CNN-BiLSTM</li>
+        <li>Random Forest e rete MLP su 30 variabili selezionate come modelli di confronto, poi una rete CNN&#8209;BiLSTM sulle sequenze dei sensori</li>
         <li>Funzione di perdita che combina lo score NASA (85%) e l'errore quadratico medio (15%)</li>
       </ul>
       <ul class="stack"><li>MATLAB</li><li>Deep Learning Toolbox</li><li>CNN-BiLSTM</li><li>Random Forest</li></ul>
@@ -179,11 +194,8 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin
     <div class="media rv">
       <div class="chart"><img src="img/tesi.png" alt="Grafico della vita residua stimata dal modello rispetto a quella reale, per i motori del test" loading="lazy"></div>
       <div class="scores">
-        <h4>Errore sul test (RMSE, cicli · più basso è meglio)</h4>
-        <div class="row"><span class="lab">Random Forest</span><div class="tr"><div class="fl" style="width:96.5%"></div></div><span class="v">28,90</span></div>
-        <div class="row"><span class="lab">MLP</span><div class="tr"><div class="fl" style="width:100%"></div></div><span class="v">29,94</span></div>
-        <div class="row best"><span class="lab">CNN-BiLSTM</span><div class="tr"><div class="fl" style="width:75.4%"></div></div><span class="v">22,57</span></div>
-        <div class="kpi"><div><b>16,53</b><small>MAE · cicli</small></div><div><b>22,57</b><small>RMSE · cicli</small></div><div><b>0,784</b><small>R²</small></div></div>
+        <h4>Modello finale CNN&#8209;BiLSTM · test FD002, RUL reale limitata a 150 cicli</h4>
+        <div class="kpi"><div><b>16,53</b><small>MAE&nbsp;·&nbsp;cicli</small></div><div><b>22,57</b><small>RMSE&nbsp;·&nbsp;cicli</small></div><div><b>0,784</b><small>R²</small></div></div>
       </div>
     </div>
   </article>
@@ -195,7 +207,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin
       <p class="lead">Una mappa d'Italia su cui segnare i comuni visitati, disegnata come una vecchia carta topografica. Si cerca un comune o lo si tocca sulla mappa, si sceglie un colore, e il sito tiene il conto: statistiche per regione e provincia, traguardi, una cartolina da condividere e il registro dei viaggiatori.</p>
       <ul class="did">
         <li>Interfaccia in React con mappa Leaflet, disegnata su canvas per restare fluida con tutti i confini comunali</li>
-        <li>Confini ISTAT convertiti in TopoJSON e alleggeriti, ospitati sul sito</li>
+        <li>Confini comunali ISTAT in TopoJSON (elaborazione Openpolis), alleggeriti e ospitati sul sito</li>
         <li>Account, recupero password ed email in italiano con Supabase</li>
         <li>Ogni utente vede e modifica solo i propri dati, grazie alle regole di sicurezza sul database PostgreSQL</li>
         <li>Installabile come app, pubblicata su GitHub Pages, con un'azione programmata che tiene attivo il database</li>
@@ -240,11 +252,11 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin
       <ul class="did">
         <li>Grafica, testi e sviluppo, in Astro</li>
         <li>Dominio, hosting e messa online</li>
-        <li>SEO locale: dati dell'attività con indirizzo e coordinate, anteprime per la condivisione sui social, collegamento alle recensioni Google. Cercando «casa vacanze Roccaforzata», il sito esce subito dopo Airbnb.</li>
+        <li>SEO locale: dati dell'attività con indirizzo e coordinate, anteprime per la condivisione sui social, collegamento alle recensioni Google.</li>
         <li>Apertura e gestione dell'annuncio su Booking.com</li>
       </ul>
       <ul class="stack"><li>Astro</li><li>JavaScript</li></ul>
-      <div class="links"><a class="btn fill" href="https://lavoltadichiara.it/">Visita il sito</a><a class="btn" href="https://github.com/cosimode/lavoltadichiara">Codice su GitHub</a></div>
+      <div class="links"><a class="btn fill" href="https://lavoltadichiara.it/">Visita il sito</a></div>
     </div>
     <div class="media has-phone rv">
       <div class="screen"><div class="bar lab"><span>lavoltadichiara.it</span></div><img src="img/chiara-d.webp" alt="Home del sito La Volta di Chiara con la foto di una volta in pietra e i numeri per le prenotazioni" loading="lazy"></div>
@@ -258,9 +270,9 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin
       <h3>RyanScraper</h3>
       <p class="lead">Un bot che cerca voli Ryanair economici in partenza da Bari e Brindisi e manda un riepilogo su Telegram. Gira da solo ogni due giorni, senza server.</p>
       <ul class="did">
-        <li>Interroga direttamente le tariffe Ryanair: andata e ritorno nei prossimi tre mesi, con soggiorni da tre a cinque giorni</li>
+        <li>Interroga le tariffe Ryanair, con un proxy di riserva se la richiesta diretta viene bloccata: andata e ritorno nei prossimi tre mesi, con soggiorni da tre a cinque giorni</li>
         <li>Budget separati per Italia ed estero, più le sole andate verso l'estero sotto una soglia</li>
-        <li>Ricorda le offerte già segnalate e avvisa solo per quelle nuove</li>
+        <li>Ricorda le offerte già segnalate e avvisa solo per quelle nuove o scese di prezzo</li>
         <li>Un unico messaggio diviso per Italia, estero e sola andata, con il link per prenotare ogni volo</li>
         <li>Pianificato con GitHub Actions, parametri modificabili senza toccare il codice</li>
       </ul>
@@ -272,19 +284,19 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin
         <div class="msg">
           <div class="who">RyanScraper</div>
           <p><b>5 nuovi voli economici</b></p>
-          <h5>ITALIA · ANDATA E RITORNO</h5>
-          <p>Bari → Torino · <u>ven 8 → mar 12 gen</u> · 41 €</p>
-          <p>Brindisi → Bergamo · <u>gio 14 → lun 18 gen</u> · 37 €</p>
-          <h5>ESTERO · ANDATA E RITORNO</h5>
-          <p>Bari → Cracovia · <u>sab 2 → mer 6 gen</u> · 78 €</p>
-          <p>Brindisi → Bruxelles · <u>ven 22 → mar 26 gen</u> · 64 €</p>
-          <h5>ESTERO · SOLO ANDATA</h5>
-          <p>Bari → Praga · <u>mar 19 gen</u> · 12,99 €</p>
+          <p class="h">ITALIA · ANDATA E RITORNO</p>
+          <p>Bari → Torino · <u>ven&nbsp;8&nbsp;→&nbsp;mar&nbsp;12&nbsp;gen</u>&nbsp;· 41&nbsp;€</p>
+          <p>Brindisi → Bergamo · <u>gio&nbsp;14&nbsp;→&nbsp;lun&nbsp;18&nbsp;gen</u>&nbsp;· 37&nbsp;€</p>
+          <p class="h">ESTERO · ANDATA E RITORNO</p>
+          <p>Bari → Cracovia · <u>sab&nbsp;2&nbsp;→&nbsp;mer&nbsp;6&nbsp;gen</u>&nbsp;· 78&nbsp;€</p>
+          <p>Brindisi → Bruxelles · <u>ven&nbsp;22&nbsp;→&nbsp;mar&nbsp;26&nbsp;gen</u>&nbsp;· 64&nbsp;€</p>
+          <p class="h">ESTERO · SOLO ANDATA</p>
+          <p>Bari → Praga · <u>mar&nbsp;19&nbsp;gen</u>&nbsp;· 12,99&nbsp;€</p>
           <div class="tm">09:02</div>
         </div>
         <div class="flowline"><span>GitHub Actions</span><i></i><span>API Ryanair</span><i></i><span>filtri e cache</span><i></i><span>Telegram</span></div>
       </div>
-      <figcaption class="cap lab">Esempio del formato del messaggio, con voli e prezzi indicativi.</figcaption>
+      <figcaption class="cap lab">Messaggio semplificato, con voli e prezzi d'esempio.</figcaption>
     </figure>
   </article>
 </section>
@@ -315,10 +327,12 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin
 
   const peek=document.getElementById('peek'),pi=peek.querySelector('img');
   let x=0,y=0,tx=0,ty=0,raf=null;
-  const loop=()=>{x+=(tx-x)*.18;y+=(ty-y)*.18;peek.style.left=x+'px';peek.style.top=y+'px';raf=requestAnimationFrame(loop)};
+  const cx=v=>Math.min(Math.max(v,178),innerWidth-178),cy=v=>Math.min(Math.max(v,114),innerHeight-114);
+  const ease=matchMedia('(prefers-reduced-motion: reduce)').matches?1:.18;
+  const loop=()=>{x+=(tx-x)*ease;y+=(ty-y)*ease;peek.style.left=x+'px';peek.style.top=y+'px';raf=requestAnimationFrame(loop)};
   document.querySelectorAll('.idx a').forEach(a=>{
-    a.addEventListener('mouseenter',e=>{const s=a.dataset.img;if(!s)return;pi.src=s;tx=x=e.clientX+190;ty=y=e.clientY;peek.classList.add('on');if(!raf)loop()});
-    a.addEventListener('mousemove',e=>{tx=e.clientX+190;ty=e.clientY});
+    a.addEventListener('mouseenter',e=>{const s=a.dataset.img;if(!s)return;pi.src=s;tx=x=cx(e.clientX+190);ty=y=cy(e.clientY);peek.classList.add('on');if(!raf)loop()});
+    a.addEventListener('mousemove',e=>{tx=cx(e.clientX+190);ty=cy(e.clientY)});
     a.addEventListener('mouseleave',()=>{peek.classList.remove('on');cancelAnimationFrame(raf);raf=null});
   });
 
