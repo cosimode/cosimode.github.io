@@ -168,18 +168,43 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin
 </section>
 
 <section class="sec wrap" id="progetti">
-  <div class="shead rv"><h2>Progetti</h2><p class="lab">05 lavori</p></div>
+  <div class="shead rv"><h2>Progetti</h2><p class="lab">06 lavori</p></div>
   <ol class="idx rv">
-    <li><a href="#tesi" data-img="img/tesi.png"><span class="n lab">01</span><span class="t">Vita residua dei motori</span><span class="k lab">Tesi di laurea</span><span class="ar">→</span></a></li>
-    <li><a href="#tracce" data-img="img/tracce-d.webp"><span class="n lab">02</span><span class="t">Tracce</span><span class="k lab">Web app</span><span class="ar">→</span></a></li>
-    <li><a href="#festival" data-img="img/festival-d.webp"><span class="n lab">03</span><span class="t">Mediterraneo Festival</span><span class="k lab">Sito web</span><span class="ar">→</span></a></li>
-    <li><a href="#chiara" data-img="img/chiara-d.webp"><span class="n lab">04</span><span class="t">La Volta di Chiara</span><span class="k lab">Sito web</span><span class="ar">→</span></a></li>
-    <li><a href="#ryanscraper" data-img=""><span class="n lab">05</span><span class="t">RyanScraper</span><span class="k lab">Automazione</span><span class="ar">→</span></a></li>
+    <li><a href="#letterboxd" data-img="img/letterboxd-d.webp"><span class="n lab">01</span><span class="t">Cosimo al cinema</span><span class="k lab">Data engineering</span><span class="ar">→</span></a></li>
+    <li><a href="#tesi" data-img="img/tesi.png"><span class="n lab">02</span><span class="t">Vita residua dei motori</span><span class="k lab">Tesi di laurea</span><span class="ar">→</span></a></li>
+    <li><a href="#tracce" data-img="img/tracce-d.webp"><span class="n lab">03</span><span class="t">Tracce</span><span class="k lab">Web app</span><span class="ar">→</span></a></li>
+    <li><a href="#festival" data-img="img/festival-d.webp"><span class="n lab">04</span><span class="t">Mediterraneo Festival</span><span class="k lab">Sito web</span><span class="ar">→</span></a></li>
+    <li><a href="#chiara" data-img="img/chiara-d.webp"><span class="n lab">05</span><span class="t">La Volta di Chiara</span><span class="k lab">Sito web</span><span class="ar">→</span></a></li>
+    <li><a href="#ryanscraper" data-img=""><span class="n lab">06</span><span class="t">RyanScraper</span><span class="k lab">Automazione</span><span class="ar">→</span></a></li>
   </ol>
+
+  <article class="proj" id="letterboxd">
+    <div class="txt rv">
+      <div class="kind lab"><b>01</b><span>Data engineering · progetto personale</span></div>
+      <h3>Cosimo al cinema</h3>
+      <p class="lead">Una pipeline dati costruita sul mio archivio di Letterboxd: 1.532 film visti, collegati a TMDB, modellati come un piccolo data warehouse e pubblicati come una pagina da sfogliare, in italiano e in inglese.</p>
+      <ul class="did">
+        <li>Export di Letterboxd caricato in DuckDB come snapshot datati, che si possono ricaricare senza duplicare righe</li>
+        <li>Collegamento a TMDB con l'ID letto dalle pagine di Letterboxd: la prima versione, che cercava per titolo e anno, sbagliava 38 titoli, proprio i più noti; con la chiave esatta il 99,1% dei titoli è abbinato senza errori</li>
+        <li>Modellazione con dbt: staging, schema a stella con tabelle ponte, una tabella pronta per ogni grafico</li>
+        <li>71 test su chiavi, relazioni, volumi e copertura dei dati: se uno fallisce, non si pubblica niente</li>
+        <li>Pagina statica con grafici SVG disegnati a mano, aggiornata con un solo script; gli stessi dati in Parquet per Power BI</li>
+      </ul>
+      <ul class="stack"><li>Python</li><li>SQL</li><li>DuckDB</li><li>dbt</li><li>API TMDB</li><li>GitHub Actions</li></ul>
+      <div class="links"><a class="btn fill" href="https://cosimode.github.io/letterboxd/">Apri la dashboard</a><a class="btn" href="https://github.com/cosimode/letterboxd">Codice su GitHub</a></div>
+    </div>
+    <div class="media rv">
+      <div class="screen"><div class="bar lab"><span>cosimode.github.io/letterboxd</span></div><img src="img/letterboxd-d.webp" alt="Apertura della dashboard: 1532 film, con voti, preferiti, serie, paesi, registi e voto medio" loading="lazy"></div>
+      <div class="scores">
+        <h4>Pipeline · export → DuckDB → dbt → dashboard</h4>
+        <div class="kpi"><div><b>1.671</b><small>titoli&nbsp;tracciati</small></div><div><b>99,1%</b><small>chiave&nbsp;esatta</small></div><div><b>71</b><small>test&nbsp;dbt</small></div></div>
+      </div>
+    </div>
+  </article>
 
   <article class="proj" id="tesi">
     <div class="txt rv">
-      <div class="kind lab"><b>01</b><span>Tesi di laurea · Politecnico di Bari</span></div>
+      <div class="kind lab"><b>02</b><span>Tesi di laurea · Politecnico di Bari</span></div>
       <h3>Vita residua dei motori aeronautici</h3>
       <p class="lead">Un modello che legge i sensori di un motore turbofan e stima quanti cicli di volo gli restano prima del guasto. Dati NASA C-MAPSS, sottoinsieme FD002: 260 motori per l'addestramento e 259 per il test, in sei diverse condizioni operative.</p>
       <ul class="did">
@@ -202,7 +227,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin
 
   <article class="proj" id="tracce">
     <div class="txt rv">
-      <div class="kind lab"><b>02</b><span>Web app · progetto personale</span></div>
+      <div class="kind lab"><b>03</b><span>Web app · progetto personale</span></div>
       <h3>Tracce</h3>
       <p class="lead">Una mappa d'Italia su cui segnare i comuni visitati, disegnata come una vecchia carta topografica. Si cerca un comune o lo si tocca sulla mappa, si sceglie un colore, e il sito tiene il conto: statistiche per regione e provincia, traguardi, una cartolina da condividere e il registro dei viaggiatori.</p>
       <ul class="did">
@@ -224,7 +249,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin
 
   <article class="proj" id="festival">
     <div class="txt rv">
-      <div class="kind lab"><b>03</b><span>Sito web · associazione culturale</span></div>
+      <div class="kind lab"><b>04</b><span>Sito web · associazione culturale</span></div>
       <h3>Mediterraneo Chamber Music Festival</h3>
       <p class="lead">Il nuovo sito di un festival di musica da camera in Puglia: ha preso il posto del vecchio sito su Google Sites. Faccio parte dell'associazione che organizza il festival e seguo tutta la parte digitale.</p>
       <ul class="did">
@@ -246,7 +271,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin
 
   <article class="proj" id="chiara">
     <div class="txt rv">
-      <div class="kind lab"><b>04</b><span>Sito web · cliente</span></div>
+      <div class="kind lab"><b>05</b><span>Sito web · cliente</span></div>
       <h3>La Volta di Chiara</h3>
       <p class="lead">Il sito di una casa vacanze a Roccaforzata, in provincia di Taranto. L'ho fatto da solo, per i proprietari. Presenta le due sistemazioni, i servizi e il territorio, e permette a chi lo visita di contattare direttamente la struttura per telefono o WhatsApp, oppure di aprire le indicazioni stradali.</p>
       <ul class="did">
@@ -266,7 +291,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin
 
   <article class="proj" id="ryanscraper">
     <div class="txt rv">
-      <div class="kind lab"><b>05</b><span>Automazione · progetto personale</span></div>
+      <div class="kind lab"><b>06</b><span>Automazione · progetto personale</span></div>
       <h3>RyanScraper</h3>
       <p class="lead">Un bot che cerca voli Ryanair economici in partenza da Bari e Brindisi e manda un riepilogo su Telegram. Gira da solo ogni due giorni, senza server.</p>
       <ul class="did">
