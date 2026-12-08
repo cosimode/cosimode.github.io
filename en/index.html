@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosimo De Pasquale · Data Engineer</title>
+<meta name="description" content="Cosimo De Pasquale, Data Engineer. ETL pipelines, data warehousing, PL/SQL on Oracle. Projects and contacts.">
+<link rel="canonical" href="https://cosimode.github.io/en/">
+<link rel="alternate" hreflang="it" href="https://cosimode.github.io/">
+<link rel="alternate" hreflang="en" href="https://cosimode.github.io/en/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cosimode.github.io/en/">
+<meta property="og:title" content="Cosimo De Pasquale · Data Engineer">
+<meta property="og:description" content="ETL pipelines, data warehousing, PL/SQL on Oracle. Projects and contacts.">
+<meta property="og:image" content="https://cosimode.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1b19'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%233d63ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#e8e5de;--paper2:#dedad1;--ink:#1b1b19;--muted:#625f57;--line:rgba(27,27,25,.14);--accent:#3d63ff;--disp:'Anton',Impact,'Arial Narrow',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--pad:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.lab{font:500 12px/1.4 var(--mono);letter-spacing:.02em}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:99px;border:1.5px solid var(--ink);text-decoration:none;font-weight:500;transition:background .2s,color .2s,border-color .2s}
+.btn.fill{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--pad);background:rgba(232,229,222,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.sc{border-color:var(--line)}
+.nav nav{display:flex;gap:24px}
+.nav a{text-decoration:none}.nav nav a:hover{color:var(--accent)}
+@media(max-width:640px){.nav nav>a:not(:last-of-type){display:none}.nav nav a{padding:12px 6px;margin:-12px -6px}}
+.lang{display:flex;gap:6px;color:var(--muted)}.lang a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:110px var(--pad) 34px;overflow:hidden}
+.grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgba(27,27,25,.065) 1px,transparent 1px),linear-gradient(to bottom,rgba(27,27,25,.065) 1px,transparent 1px);background-size:calc(100%/12) 120px;mask-image:linear-gradient(to bottom,#000 60%,transparent)}
+.big{position:relative;margin:0;font:400 clamp(66px,14.5vw,230px)/.88 var(--disp);text-transform:uppercase;letter-spacing:-.005em}
+.line{display:block;overflow:hidden;padding-top:.05em}
+.line>span{display:inline-block;animation:up 1.1s cubic-bezier(.2,.8,.2,1) both}
+.line:nth-child(2)>span{animation-delay:.08s}
+.role{position:relative;display:flex;align-items:center;gap:.35em;margin:.18em 0 0;font:400 clamp(34px,6.2vw,96px)/1 var(--disp);text-transform:uppercase;color:var(--accent)}
+.role span{display:inline-block;animation:up 1.1s .18s cubic-bezier(.2,.8,.2,1) both}
+.role i{flex:0 1 auto;height:.09em;width:clamp(40px,14vw,220px);background:var(--accent);transform-origin:left;animation:grow 1.2s .5s cubic-bezier(.2,.8,.2,1) both}
+.flow{flex:0 0 auto;width:clamp(70px,12vw,180px);height:.62em;animation:fade 1s .9s both}
+.flow circle{fill:var(--accent)}
+.flow .dot{animation:run 2.6s linear infinite}
+.flow .dot:nth-of-type(2){animation-delay:-.87s}.flow .dot:nth-of-type(3){animation-delay:-1.74s}
+@keyframes up{from{transform:translateY(108%)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes fade{from{opacity:0}}
+@keyframes run{from{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}to{transform:translateX(150px);opacity:0}}
+.hfoot{position:relative;display:grid;grid-template-columns:minmax(0,1.6fr) auto;align-items:end;gap:28px 48px;margin-top:34px;padding-top:20px;border-top:1.5px solid var(--ink);animation:fade 1s .6s both}
+.intro{margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.55;max-width:44em}
+.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:860px){.hfoot{grid-template-columns:1fr}.cta{justify-content:flex-start}}
+
+/* index */
+.sec{position:relative;padding-top:clamp(70px,10vw,140px)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.shead h2{margin:0;font:400 clamp(52px,8vw,124px)/.9 var(--disp);text-transform:uppercase}
+.shead p{margin:0;color:var(--muted)}
+.idx{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.idx a{display:grid;grid-template-columns:64px minmax(0,1fr) auto 28px;align-items:center;gap:18px;padding:22px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .35s cubic-bezier(.2,.8,.2,1),color .2s}
+.idx .n{color:var(--muted)}
+.idx .t{font:400 clamp(26px,3.6vw,50px)/1 var(--disp);text-transform:uppercase}
+.idx .k{color:var(--muted);text-align:right}
+.idx .ar{font-size:22px;transition:transform .35s}
+@media(hover:hover){.idx a:hover{padding-left:20px;color:var(--accent)}.idx a:hover .ar{transform:translateX(4px) rotate(-45deg)}}
+@media(max-width:640px){.idx a{grid-template-columns:40px minmax(0,1fr) 20px}.idx .k{display:none}}
+.peek{position:fixed;left:0;top:0;z-index:40;width:340px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;pointer-events:none;box-shadow:0 30px 60px -20px rgba(20,20,18,.5);opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .25s}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover;object-position:top}
+@media(hover:none),(max-width:900px){.peek{display:none}}
+
+/* projects */
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);padding:clamp(60px,8vw,110px) 0;border-bottom:1px solid var(--line)}
+.proj:last-child{border-bottom:0}
+.txt{align-self:start;position:sticky;top:96px}
+.kind{display:flex;gap:12px;color:var(--muted);margin-bottom:14px}
+.kind b{color:#2f54f0;font-weight:500}
+.proj h3{margin:0 0 18px;font:400 clamp(40px,5vw,74px)/.92 var(--disp);text-transform:uppercase}
+.lead{margin:0 0 22px;font-size:18px;line-height:1.55}
+.did{margin:0 0 22px;padding:0;list-style:none;border-top:1px solid var(--line)}
+.did li{position:relative;padding:10px 0 10px 22px;border-bottom:1px solid var(--line);font-size:15.5px}
+.did li::before{content:"";position:absolute;left:2px;top:19px;width:8px;height:1.5px;background:var(--accent)}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 24px;padding:0;list-style:none}
+.stack li{padding:5px 10px;border:1px solid var(--line);border-radius:99px;font:500 12px/1.3 var(--mono)}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:900px){.proj{grid-template-columns:1fr}.txt{position:static}.media{order:-1}}
+
+.media{position:relative}
+.screen{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -36px rgba(20,20,18,.55),0 0 0 1px rgba(27,27,25,.1)}
+.bar{display:flex;align-items:center;gap:10px;padding:9px 14px;background:#f6f4ef;border-bottom:1px solid rgba(27,27,25,.08)}
+.bar span{flex:1;padding:4px 12px;border-radius:6px;background:#ebe8e1;color:var(--muted);text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.phone{position:absolute;right:-2%;bottom:-9%;width:25%;min-width:110px;padding:6px;border-radius:26px;background:#15171c;box-shadow:0 30px 60px -20px rgba(20,20,18,.6)}
+.phone img{border-radius:20px;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.cap{margin:14px 0 0;color:var(--muted)}
+.has-phone .cap{margin-top:clamp(40px,7%,70px);max-width:70%}
+.media{align-self:start}
+@media(max-width:900px){.phone{display:none}.has-phone .cap{margin-top:14px;max-width:none}}
+
+/* thesis */
+.chart{padding:22px;border-radius:12px;background:#fff;box-shadow:0 40px 80px -36px rgba(20,20,18,.45),0 0 0 1px rgba(27,27,25,.1)}
+.scores{margin-top:18px;padding:22px;border-radius:12px;background:var(--ink);color:var(--paper)}
+.scores h4{margin:0 0 16px;font:500 12px/1.4 var(--mono);color:#a9a59b;font-weight:500}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) 54px;align-items:center;gap:12px;margin:10px 0}
+.row .tr{height:10px;border-radius:99px;background:rgba(232,229,222,.1);overflow:hidden}
+.row .fl{height:100%;border-radius:99px;background:#8a877f;transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.row.best .fl{background:var(--accent)}
+.in .row .fl{transform:scaleX(1)}
+.row .v{text-align:right;font:500 13px var(--mono)}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:18px;background:rgba(232,229,222,.12);border-radius:8px;overflow:hidden}
+.kpi div{padding:14px;background:var(--ink)}
+.kpi b{display:block;font:400 30px/1 var(--disp);letter-spacing:.01em}
+.kpi small{color:#a9a59b;font:500 11px var(--mono)}
+
+/* telegram-like message */
+.chat{padding:clamp(20px,4vw,44px);border-radius:12px;background:#d9d4c7;background-image:radial-gradient(rgba(27,27,25,.06) 1px,transparent 1px);background-size:14px 14px;box-shadow:0 40px 80px -36px rgba(20,20,18,.45)}
+.msg{max-width:420px;padding:14px 16px 10px;border-radius:14px 14px 14px 4px;background:#fff;font-size:14.5px;line-height:1.5;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.msg .who{font-weight:600;color:var(--accent);margin-bottom:6px}
+.msg .h{margin:12px 0 4px;font:600 12px/1.4 Inter,sans-serif;letter-spacing:.06em}
+.msg p{margin:0 0 3px}
+.msg u{color:var(--accent);text-decoration:none}
+.msg .tm{margin-top:6px;text-align:right;color:var(--muted);font-size:11px}
+.flowline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:20px;flex-wrap:wrap}
+.flowline span{padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.6);font:500 12px var(--mono)}
+.flowline i{flex:1;min-width:16px;height:1.5px;background:var(--ink);opacity:.35}
+@media(max-width:640px){.flowline{flex-direction:column;align-items:flex-start;gap:4px}.flowline i{flex:0 0 12px;width:1.5px;min-width:0;margin-left:22px}}
+
+/* contacts */
+.contact{padding-top:clamp(80px,12vw,170px);padding-bottom:40px}
+.say{margin:6px 0 10px;font:400 clamp(72px,15vw,240px)/.88 var(--disp);text-transform:uppercase}
+.mail{display:inline-block;margin:6px 0 34px;font:500 clamp(20px,2.6vw,36px)/1.3 Inter,sans-serif;text-decoration:none;overflow-wrap:anywhere;background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 4px no-repeat;transition:background-size .5s cubic-bezier(.2,.8,.2,1),color .3s}
+.mail:hover{color:var(--accent);background-size:100% 4px}
+.clinks{display:flex;gap:10px;flex-wrap:wrap}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:80px;padding:18px 0;border-top:1.5px solid var(--ink);color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#top" class="lab">Cosimo De Pasquale</a>
+  <nav class="lab"><a href="#progetti">Projects</a><a href="#contatti">Contact</a><a href="../doc/CV_DePasquale_ENG.pdf">CV</a><span class="lang"><a href="../" hreflang="it">IT</a>/<a href="./" aria-current="true" hreflang="en">EN</a></span></nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="grid"></div>
+  <h1 class="big"><span class="line"><span>Cosimo</span></span><span class="line"><span>De Pasquale</span></span></h1>
+  <p class="role"><span>Data Engineer</span><i></i>
+    <svg class="flow" viewBox="0 0 160 20" aria-hidden="true"><circle class="dot" cx="5" cy="10" r="4"/><circle class="dot" cx="5" cy="10" r="4"/><circle class="dot" cx="5" cy="10" r="4"/></svg>
+  </p>
+  <div class="hfoot">
+    <p class="intro">I have been working as a Data Engineer at an IT consulting firm since September 2026. I build and maintain the ETL pipelines that move data from source systems into the data warehouse: I model the tables, develop the mappings in Informatica PowerCenter and the PL/SQL procedures on Oracle, test them and take them to production. I graduated in Computer and Automation Engineering from the Polytechnic University of Bari in 2026, with a thesis on predictive maintenance: a deep learning model that estimates the remaining useful life of aircraft engines.</p>
+    <div class="cta"><a class="btn fill" href="#progetti">Projects ↓</a><a class="btn" href="../doc/CV_DePasquale_ENG.pdf">CV English</a><a class="btn" href="../doc/CV_DePasquale_ITA.pdf">CV italiano</a></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="progetti">
+  <div class="shead rv"><h2>Projects</h2><p class="lab">06 works</p></div>
+  <ol class="idx rv">
+    <li><a href="#letterboxd" data-img="../img/letterboxd-peek.webp"><span class="n lab">01</span><span class="t">Cosimo at the movies</span><span class="k lab">Data engineering</span><span class="ar">→</span></a></li>
+    <li><a href="#tesi" data-img="../img/tesi.png"><span class="n lab">02</span><span class="t">Engine remaining life</span><span class="k lab">Thesis</span><span class="ar">→</span></a></li>
+    <li><a href="#tracce" data-img="../img/tracce-d.webp"><span class="n lab">03</span><span class="t">Tracce</span><span class="k lab">Web app</span><span class="ar">→</span></a></li>
+    <li><a href="#festival" data-img="../img/festival-d.webp"><span class="n lab">04</span><span class="t">Mediterraneo Festival</span><span class="k lab">Website</span><span class="ar">→</span></a></li>
+    <li><a href="#chiara" data-img="../img/chiara-d.webp"><span class="n lab">05</span><span class="t">La Volta di Chiara</span><span class="k lab">Website</span><span class="ar">→</span></a></li>
+    <li><a href="#ryanscraper" data-img=""><span class="n lab">06</span><span class="t">RyanScraper</span><span class="k lab">Automation</span><span class="ar">→</span></a></li>
+  </ol>
+
+  <article class="proj" id="letterboxd">
+    <div class="txt rv">
+      <div class="kind lab"><b>01</b><span>Data engineering · personal project</span></div>
+      <h3>Cosimo at the movies</h3>
+      <p class="lead">A data pipeline built on my Letterboxd archive: 1,532 films watched, linked to TMDB, modelled as a small data warehouse and published as a page to browse, in Italian and English.</p>
+      <ul class="did">
+        <li>Letterboxd export loaded into DuckDB as dated snapshots that can be reloaded without duplicating rows</li>
+        <li>Join to TMDB through the id read from Letterboxd pages: the first version, matching on title and year, got 38 titles wrong, the best-known ones; with the exact key 99.1% of titles match with no errors</li>
+        <li>Modelling with dbt: staging, a star schema with bridge tables, one ready-made table per chart</li>
+        <li>71 tests on keys, relationships, volumes and data coverage: if one fails, nothing is published</li>
+        <li>Static page with hand-drawn SVG charts, refreshed with a single script; the same data in Parquet for Power BI</li>
+      </ul>
+      <ul class="stack"><li>Python</li><li>SQL</li><li>DuckDB</li><li>dbt</li><li>TMDB API</li><li>GitHub Actions</li></ul>
+      <div class="links"><a class="btn fill" href="https://cosimode.github.io/letterboxd/">Open the dashboard</a><a class="btn" href="https://github.com/cosimode/letterboxd">Code on GitHub</a></div>
+    </div>
+    <div class="media rv">
+      <div class="screen"><div class="bar lab"><span>cosimode.github.io/letterboxd</span></div><img src="../img/letterboxd-d.webp" alt="Dashboard opening: 1,532 films, with ratings, likes, series, countries, directors and average rating" loading="lazy"></div>
+      <div class="scores">
+        <h4>Pipeline · export → DuckDB → dbt → dashboard</h4>
+        <div class="kpi"><div><b>1,671</b><small>titles&nbsp;tracked</small></div><div><b>99.1%</b><small>exact&nbsp;key</small></div><div><b>71</b><small>dbt&nbsp;tests</small></div></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="proj" id="tesi">
+    <div class="txt rv">
+      <div class="kind lab"><b>02</b><span>Bachelor's thesis · Polytechnic University of Bari</span></div>
+      <h3>Remaining life of aircraft engines</h3>
+      <p class="lead">A model that reads the sensors of a turbofan engine and estimates how many flight cycles it has left before failure. NASA C-MAPSS data, FD002 subset: 260 engines for training and 259 for testing, across six operating conditions.</p>
+      <ul class="did">
+        <li>End-to-end pipeline in MATLAB, from data cleaning to evaluation</li>
+        <li>226 features derived from rolling windows on the signals and from physical relations between sensors</li>
+        <li>Random Forest and an MLP on 30 selected features as baselines, then a CNN&#8209;BiLSTM network on the sensor sequences</li>
+        <li>Loss function combining the NASA score (85%) and the mean squared error (15%)</li>
+      </ul>
+      <ul class="stack"><li>MATLAB</li><li>Deep Learning Toolbox</li><li>CNN-BiLSTM</li><li>Random Forest</li></ul>
+      <div class="links"><a class="btn fill" href="../doc/Tesi_DePasquale_RUL_turbofan.pdf">Read the thesis (PDF, Italian)</a></div>
+    </div>
+    <div class="media rv">
+      <div class="chart"><img src="../img/tesi.png" alt="Remaining useful life estimated by the model against the true value, for the test engines" loading="lazy"></div>
+      <div class="scores">
+        <h4>Final CNN&#8209;BiLSTM model · FD002 test, true RUL capped at 150 cycles</h4>
+        <div class="kpi"><div><b>16.53</b><small>MAE&nbsp;·&nbsp;cycles</small></div><div><b>22.57</b><small>RMSE&nbsp;·&nbsp;cycles</small></div><div><b>0.784</b><small>R²</small></div></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="proj" id="tracce">
+    <div class="txt rv">
+      <div class="kind lab"><b>03</b><span>Web app · personal project</span></div>
+      <h3>Tracce</h3>
+      <p class="lead">A map of Italy to mark the towns you have visited, drawn like an old topographic chart. Search for a town or tap it on the map, pick a colour, and the site keeps count: statistics by region and province, milestones, a postcard to share and a travellers' log.</p>
+      <ul class="did">
+        <li>React interface with a Leaflet map, drawn on canvas to stay smooth with every municipal boundary</li>
+        <li>ISTAT municipal boundaries in TopoJSON (Openpolis processing), simplified and hosted on the site</li>
+        <li>Accounts, password recovery and Italian-language emails with Supabase</li>
+        <li>Each user sees and edits only their own data, enforced by row-level security on the PostgreSQL database</li>
+        <li>Installable as an app, published on GitHub Pages, with a scheduled action that keeps the database alive</li>
+      </ul>
+      <ul class="stack"><li>React</li><li>Vite</li><li>Leaflet</li><li>Supabase</li><li>PostgreSQL</li><li>GitHub Actions</li></ul>
+      <div class="links"><a class="btn fill" href="https://cosimode.github.io/mappa-italia/">Open Tracce</a><a class="btn" href="https://github.com/cosimode/mappa-italia">Code on GitHub</a></div>
+    </div>
+    <figure class="media has-phone rv" style="margin:0">
+      <div class="screen"><div class="bar lab"><span>cosimode.github.io/mappa-italia</span></div><img src="../img/tracce-d.webp" alt="Tracce on desktop: the map of towns on the left, the panel with counter, search and legend on the right" loading="lazy"></div>
+      <div class="phone"><img src="../img/tracce-m.webp" alt="Tracce on a phone" loading="lazy"></div>
+      <figcaption class="cap lab">Test account, towns marked as an example.</figcaption>
+    </figure>
+  </article>
+
+  <article class="proj" id="festival">
+    <div class="txt rv">
+      <div class="kind lab"><b>04</b><span>Website · cultural association</span></div>
+      <h3>Mediterraneo Chamber Music Festival</h3>
+      <p class="lead">The new website of a chamber music festival in Apulia, replacing the old Google Sites page. I am a member of the association that runs the festival and look after everything digital.</p>
+      <ul class="did">
+        <li>Structure, design and development in Astro, with the site in Italian and English</li>
+        <li>Admin panel with Keystatic: the organisers update events, news and pages without touching the code</li>
+        <li>Home page that shows the next scheduled event on its own</li>
+        <li>Newsletter sign-up with Brevo, with double opt-in</li>
+        <li>Deployment on Cloudflare, domain, and the association's GitHub organisation with protected access</li>
+        <li>No tracking cookies</li>
+      </ul>
+      <ul class="stack"><li>Astro</li><li>Keystatic</li><li>Brevo</li><li>Cloudflare</li></ul>
+      <div class="links"><a class="btn fill" href="https://www.mediterraneocmfestival.org/">Visit the site</a></div>
+    </div>
+    <div class="media has-phone rv">
+      <div class="screen"><div class="bar lab"><span>mediterraneocmfestival.org</span></div><img src="../img/festival-d.webp" alt="Home page of the Mediterraneo Chamber Music Festival with a photo of an open-air concert" loading="lazy"></div>
+      <div class="phone"><img src="../img/festival-m.webp" alt="The festival site on a phone" loading="lazy"></div>
+    </div>
+  </article>
+
+  <article class="proj" id="chiara">
+    <div class="txt rv">
+      <div class="kind lab"><b>05</b><span>Website · client</span></div>
+      <h3>La Volta di Chiara</h3>
+      <p class="lead">The website of a holiday home in Roccaforzata, near Taranto. I built it on my own, for the owners. It presents the two units, the services and the area, and lets visitors contact the owners directly by phone or WhatsApp, or open driving directions.</p>
+      <ul class="did">
+        <li>Design, copy and development, in Astro</li>
+        <li>Domain, hosting and deployment</li>
+        <li>Local SEO: business data with address and coordinates, social sharing previews, link to Google reviews</li>
+        <li>Setting up and managing the Booking.com listing</li>
+      </ul>
+      <ul class="stack"><li>Astro</li><li>JavaScript</li></ul>
+      <div class="links"><a class="btn fill" href="https://lavoltadichiara.it/">Visit the site</a></div>
+    </div>
+    <div class="media has-phone rv">
+      <div class="screen"><div class="bar lab"><span>lavoltadichiara.it</span></div><img src="../img/chiara-d.webp" alt="Home page of La Volta di Chiara with a photo of a stone vault and the booking numbers" loading="lazy"></div>
+      <div class="phone"><img src="../img/chiara-m.webp" alt="La Volta di Chiara on a phone" loading="lazy"></div>
+    </div>
+  </article>
+
+  <article class="proj" id="ryanscraper">
+    <div class="txt rv">
+      <div class="kind lab"><b>06</b><span>Automation · personal project</span></div>
+      <h3>RyanScraper</h3>
+      <p class="lead">A bot that looks for cheap Ryanair flights from Bari and Brindisi and sends a summary on Telegram. It runs on its own every two days, with no server.</p>
+      <ul class="did">
+        <li>Queries Ryanair fares, with a fallback proxy if the direct request is blocked: return trips over the next three months, with three- to five-day stays</li>
+        <li>Separate budgets for Italy and abroad, plus one-way flights abroad under a threshold</li>
+        <li>Remembers the deals already sent and only alerts on new ones or price drops</li>
+        <li>A single message split into Italy, abroad and one-way, with a booking link for each flight</li>
+        <li>Scheduled with GitHub Actions, settings editable without touching the code</li>
+      </ul>
+      <ul class="stack"><li>Python</li><li>GitHub Actions</li><li>Telegram Bot API</li></ul>
+      <div class="links"><a class="btn fill" href="https://github.com/cosimode/ryanscraper">Code on GitHub</a></div>
+    </div>
+    <figure class="media rv" style="margin:0">
+      <div class="chat">
+        <div class="msg">
+          <div class="who">RyanScraper</div>
+          <p><b>5 nuovi voli economici</b></p>
+          <p class="h">ITALIA · ANDATA E RITORNO</p>
+          <p>Bari → Torino · <u>ven&nbsp;8&nbsp;→&nbsp;mar&nbsp;12&nbsp;gen</u>&nbsp;· 41&nbsp;€</p>
+          <p>Brindisi → Bergamo · <u>gio&nbsp;14&nbsp;→&nbsp;lun&nbsp;18&nbsp;gen</u>&nbsp;· 37&nbsp;€</p>
+          <p class="h">ESTERO · ANDATA E RITORNO</p>
+          <p>Bari → Cracovia · <u>sab&nbsp;2&nbsp;→&nbsp;mer&nbsp;6&nbsp;gen</u>&nbsp;· 78&nbsp;€</p>
+          <p>Brindisi → Bruxelles · <u>ven&nbsp;22&nbsp;→&nbsp;mar&nbsp;26&nbsp;gen</u>&nbsp;· 64&nbsp;€</p>
+          <p class="h">ESTERO · SOLO ANDATA</p>
+          <p>Bari → Praga · <u>mar&nbsp;19&nbsp;gen</u>&nbsp;· 12,99&nbsp;€</p>
+          <div class="tm">09:02</div>
+        </div>
+        <div class="flowline"><span>GitHub Actions</span><i></i><span>API Ryanair</span><i></i><span>filters and cache</span><i></i><span>Telegram</span></div>
+      </div>
+      <figcaption class="cap lab">Simplified message (the bot writes in Italian), with sample flights and prices.</figcaption>
+    </figure>
+  </article>
+</section>
+
+<section class="contact wrap" id="contatti">
+  <p class="lab rv">Contact</p>
+  <h2 class="say rv">Get in touch</h2>
+  <a class="mail rv" href="mailto:cosimo.depasquale03@gmail.com">cosimo.depasquale03@gmail.com</a>
+  <div class="clinks rv">
+    <a class="btn fill" href="https://www.linkedin.com/in/cosimo-depasquale">LinkedIn</a>
+    <a class="btn" href="https://github.com/cosimode">GitHub</a>
+    <a class="btn" href="../doc/CV_DePasquale_ENG.pdf">CV English</a>
+    <a class="btn" href="../doc/CV_DePasquale_ITA.pdf">CV italiano</a>
+  </div>
+  <footer class="lab"><span>Cosimo De Pasquale · Taranto, Italy</span><a href="#top">Back to top ↑</a></footer>
+</section>
+
+<div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+
+<script>
+(()=>{
+  const nav=document.getElementById('nav');
+  const onScroll=()=>nav.classList.toggle('sc',scrollY>10);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.rv,.scores').forEach(el=>io.observe(el));
+
+  const peek=document.getElementById('peek'),pi=peek.querySelector('img');
+  let x=0,y=0,tx=0,ty=0,raf=null;
+  const cx=v=>Math.min(Math.max(v,178),innerWidth-178),cy=v=>Math.min(Math.max(v,114),innerHeight-114);
+  const ease=matchMedia('(prefers-reduced-motion: reduce)').matches?1:.18;
+  const loop=()=>{x+=(tx-x)*ease;y+=(ty-y)*ease;peek.style.left=x+'px';peek.style.top=y+'px';raf=requestAnimationFrame(loop)};
+  document.querySelectorAll('.idx a').forEach(a=>{
+    a.addEventListener('mouseenter',e=>{const s=a.dataset.img;if(!s)return;pi.src=s;tx=x=cx(e.clientX+190);ty=y=cy(e.clientY);peek.classList.add('on');if(!raf)loop()});
+    a.addEventListener('mousemove',e=>{tx=cx(e.clientX+190);ty=cy(e.clientY)});
+    a.addEventListener('mouseleave',()=>{peek.classList.remove('on');cancelAnimationFrame(raf);raf=null});
+  });
+
+  if(matchMedia('(prefers-reduced-motion: no-preference)').matches){
+    const phones=[...document.querySelectorAll('.phone')];
+    const par=()=>{const h=innerHeight;phones.forEach(p=>{const r=p.parentElement.getBoundingClientRect();const k=(r.top+r.height/2-h/2)/h;p.style.transform=`translateY(${k*-40}px)`})};
+    addEventListener('scroll',par,{passive:true});par();
+  }
+})();
+</script>
+</body>
+</html>

@@ -7,6 +7,8 @@
 <title>Cosimo De Pasquale · Data Engineer</title>
 <meta name="description" content="Cosimo De Pasquale, Data Engineer. Flussi ETL, data warehouse, PL/SQL su Oracle. Progetti e contatti.">
 <link rel="canonical" href="https://cosimode.github.io/">
+<link rel="alternate" hreflang="it" href="https://cosimode.github.io/">
+<link rel="alternate" hreflang="en" href="https://cosimode.github.io/en/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cosimode.github.io/">
 <meta property="og:title" content="Cosimo De Pasquale · Data Engineer">
@@ -41,7 +43,8 @@ img{display:block;max-width:100%}
 .nav.sc{border-color:var(--line)}
 .nav nav{display:flex;gap:24px}
 .nav a{text-decoration:none}.nav nav a:hover{color:var(--accent)}
-@media(max-width:640px){.nav nav a:not(:last-child){display:none}.nav nav a{padding:12px 6px;margin:-12px -6px}}
+@media(max-width:640px){.nav nav>a:not(:last-of-type){display:none}.nav nav a{padding:12px 6px;margin:-12px -6px}}
+.lang{display:flex;gap:6px;color:var(--muted)}.lang a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:110px var(--pad) 34px;overflow:hidden}
@@ -152,7 +155,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin
 
 <header class="nav" id="nav">
   <a href="#top" class="lab">Cosimo De Pasquale</a>
-  <nav class="lab"><a href="#progetti">Progetti</a><a href="#contatti">Contatti</a><a href="doc/CV_DePasquale_ITA.pdf">CV</a></nav>
+  <nav class="lab"><a href="#progetti">Progetti</a><a href="#contatti">Contatti</a><a href="doc/CV_DePasquale_ITA.pdf">CV</a><span class="lang"><a href="./" aria-current="true" hreflang="it">IT</a>/<a href="en/" hreflang="en">EN</a></span></nav>
 </header>
 
 <section class="hero" id="top">
